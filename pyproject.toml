@@ -1,0 +1,30 @@
+[project]
+name = "brainrot"
+version = "0.2.0"
+authors = [
+  { name="MacSwider", email="author@example.com" },
+]
+description = "A functional anti-library that makes programmers question their life choices, but still works"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Quality Assurance",
+    "Development Status :: 4 - Beta",
+]
+license = {text = "MIT"}
+license-files = ["LICEN[CS]E*"]
+
+[project.urls]
+Homepage = "https://github.com/MacSwider/brainrot"
+Issues = "https://github.com/MacSwider/brainrot/issues"
+Repository = "https://github.com/MacSwider/brainrot"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
