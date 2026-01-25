@@ -2,7 +2,7 @@
 Core brainrot functions - the most absurd but functional utilities.
 """
 
-import random
+from .mersenne_twister import random, shuffle
 from typing import Any, Callable, Dict, Optional, Union
 
 
@@ -26,7 +26,7 @@ def casino(value: Any, cases: Dict[Any, Callable[[], Any]], default: Optional[Ca
     """
     # Convert cases to list and shuffle for randomness
     case_items = list(cases.items())
-    random.shuffle(case_items)
+    shuffle(case_items)
     
     # Check each case randomly
     for case_value, case_func in case_items:
@@ -56,12 +56,12 @@ def maybe(probability_true: float = 0.5, exception_probability: float = 0.1) -> 
     Raises:
         RuntimeError: Sometimes, just because
     """
-    rand = random.random()
+    rand = random()
     
     # Check if we should raise an exception
     if rand < exception_probability:
         raise RuntimeError("maybe() decided to raise an exception. Because reasons.")
     
     # Otherwise return True or False based on probability
-    return random.random() < probability_true
+    return random() < probability_true
 
