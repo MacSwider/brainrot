@@ -15,7 +15,12 @@ from .types import (
 )
 from .importer import preimport, EncryptedModuleImporter
 from .seppuku import Seppuku, SeppukuList, SeppukuError
+from .gaslight import Gaslight
 from ._version import __version__
+
+# Gaslight activates automatically when imported
+from . import gaslight  # noqa: F401
+
 __all__ = [
     # Core functions
     "casino",
@@ -33,4 +38,6 @@ __all__ = [
     # Import utilities
     "preimport",
     "EncryptedModuleImporter",
+    # Gaslight
+    "Gaslight",
 ]

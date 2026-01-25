@@ -2,7 +2,7 @@
 Absurd but functional types - because normal types are too mainstream.
 """
 
-import random
+from .mersenne_twister import choice
 import base64
 from typing import Any, Callable, List, Optional, Union
 
@@ -371,7 +371,7 @@ class SchrödingerVar:
         if self._locked and self._current_value is not None:
             return self._current_value
         # Always pick a new random value (like quantum observation)
-        self._current_value = random.choice(self._possible_values)
+        self._current_value = choice(self._possible_values)
         return self._current_value
     
     def reset(self):
